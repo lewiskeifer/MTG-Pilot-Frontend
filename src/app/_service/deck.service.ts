@@ -26,7 +26,10 @@ export class DeckService {
 
   /** GET versions by card name */
   getVersionsByCardName(cardName: string): Observable<String[]> {
-    const url = `${this.decksUrl}/sets/${cardName}`;
+    // The slashes in a split card's name ("Dusk // Dawn") would break the address, encoded or
+    // not. The server finds these cards by their first half.
+    const firstHalf = String(cardName).split(' // ')[0];
+    const url = `${this.decksUrl}/sets/${encodeURIComponent(firstHalf)}`;
     return this.httpClient.get<String[]>(url);
   }
 
